@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cattedra di Matematica &amp; Fisica — Prof. GAITA Massimo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Source Serif 4 (for formulas/editorial clarity) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind Config with custom soothing palette -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Source Serif 4', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cream: '#F6F7F4',
+                        borderSoft: '#E2E6E1',
+                        sage: {
+                            DEFAULT: '#4A6B5D',
+                            light: '#EBF0EE',
+                            dark: '#3A554A',
+                        },
+                        slateBlue: {
+                            DEFAULT: '#4F6D8A',
+                            light: '#EBF0F5',
+                            dark: '#3E566E',
+                        },
+                        slateText: '#2F3633',
+                        slateMuted: '#636E6A',
+                        // Dark mode soothing tones
+                        darkBg: '#1C211F',
+                        darkCard: '#252B28',
+                        darkBorder: '#343C38',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom smooth scrollbar & math formula styling */
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #F6F7F4;
+            color: #2F3633;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .dark body {
+            background-color: #1C211F;
+            color: #E8ECEA;
+        }
+        .math-formula {
+            font-family: 'Source Serif 4', Georgia, serif;
+            letter-spacing: 0.015em;
+        }
+        /* Subtle fade-in for modals and cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+        /* Hide scrollbar on pill nav if overflowing on mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* LIM Presentation mode scaling */
+        .lim-content {
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+        .lim-content .math-formula {
+            font-size: 1.55rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sage-light selection:text-sage-dark">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-darkCard/90 backdrop-blur-md border-b border-borderSoft dark:border-darkBorder shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+                <!-- Brand Title (clickable to return Home) -->
+                <button id="btn-home-logo" class="flex items-center gap-3 text-left group cursor-pointer" title="Torna alla Home">
+                    <div class="w-10 h-10 rounded-xl bg-sage text-white flex items-center justify-center shadow-sm shrink-0 group-hover:bg-sage-dark transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-semibold text-slateText dark:text-white leading-tight tracking-tight group-hover:text-sage dark:group-hover:text-emerald-300 transition">
+                            Cattedra di Matematica &amp; Fisica
+                        </h1>
+                        <p class="text-xs text-slateMuted dark:text-gray-400">
+                            Prof. GAITA Massimo · Triennio (3°, 4°, 5°)
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Action Toolbar -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <!-- Home Navigation Button -->
+                    <button id="btn-home" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-borderSoft dark:border-darkBorder bg-cream dark:bg-darkBg text-slateText dark:text-gray-200 hover:bg-sage-light dark:hover:bg-slate-700/50 transition cursor-pointer" title="Torna alla pagina iniziale">
+                        <svg class="w-4 h-4 text-sage dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                        </svg>
+                        <span class="hidden sm:inline">Home</span>
+                    </button>
+
+                    <!-- Quick Formula Board Toggle -->
+                    <button id="btn-formula-board" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-borderSoft dark:border-darkBorder bg-cream dark:bg-darkBg text-slateText dark:text-gray-200 hover:bg-sage-light dark:hover:bg-slate-700/50 transition cursor-pointer" title="Apri Lavagna Formule Rapide">
+                        <svg class="w-4 h-4 text-slateBlue dark:text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.745 3A23.933 23.933 0 003 12c0 3.183.62 6.22 1.745 9M19.5 3c.967 2.78 1.5 5.817 1.5 9s-.533 6.22-1.5 9M8.25 8.885l1.444-.89a.75.75 0 011.105.402l2.402 7.206a.75.75 0 001.104.401l1.445-.889m-8.25.75l.213.09a1.687 1.687 0 002.062-.617l4.45-6.676a1.688 1.688 0 012.062-.618l.213.09" />
+                        </svg>
+                        <span class="hidden sm:inline">Lavagna Formule</span>
+                    </button>
+
+                    <!-- Export JSON -->
+                    <button id="btn-export" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-borderSoft dark:border-darkBorder bg-white dark:bg-darkBg text-slateText dark:text-gray-200 hover:bg-cream dark:hover:bg-slate-700/50 transition cursor-pointer" title="Esporta Backup JSON">
+                        <svg class="w-4 h-4 text-sage dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        <span class="hidden md:inline">Esporta JSON</span>
+                    </button>
+
+                    <!-- Import JSON -->
+                    <label class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-borderSoft dark:border-darkBorder bg-white dark:bg-darkBg text-slateText dark:text-gray-200 hover:bg-cream dark:hover:bg-slate-700/50 transition cursor-pointer" title="Importa Backup JSON">
+                        <svg class="w-4 h-4 text-slateBlue dark:text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                        </svg>
+                        <span class="hidden md:inline">Importa JSON</span>
+                        <input id="input-import" type="file" accept=".json" class="hidden">
+                    </label>
+
+                    <!-- Dark Mode Toggle -->
+                    <button id="btn-theme" class="p-2 rounded-xl border border-borderSoft dark:border-darkBorder bg-white dark:bg-darkBg text-slateMuted dark:text-gray-300 hover:bg-cream dark:hover:bg-slate-700/50 transition cursor-pointer" title="Cambia tema Chiaro/Scuro riposante">
+                        <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                        </svg>
+                        <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                        </svg>
+                    </button>
+
+                    <!-- Primary Action: New Topic -->
+                    <button id="btn-new-topic" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-sage hover:bg-sage-dark text-white shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        <span>+ Nuovo Argomento</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- HOME / WELCOME VIEW -->
+        <div id="home-view" class="space-y-8 animate-fade-in">
+            <!-- Hero Welcome Banner -->
+            <section class="relative overflow-hidden bg-white dark:bg-darkCard rounded-3xl border border-borderSoft dark:border-darkBorder p-6 sm:p-10 shadow-xs">
+                <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-sage-light/70 dark:bg-sage/15 blur-2xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-slateBlue-light/80 dark:bg-slateBlue/15 blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-sage-light text-sage dark:bg-sage/25 dark:text-emerald-300 border border-sage/20">
+                        <span class="w-2 h-2 rounded-full bg-sage dark:bg-emerald-400"></span>
+                        A cura del Prof. GAITA Massimo · Liceo Scientifico
+                    </span>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-slateText dark:text-white tracking-tight leading-tight">
+                        Benvenuti alla Cattedra di <span class="text-sage dark:text-emerald-400">Matematica</span> &amp; <span class="text-slateBlue dark:text-sky-300">Fisica</span>
+                    </h2>
+
+                    <div class="pt-1">
+                        <div id="welcome-message-display" class="text-base sm:text-lg text-slateMuted dark:text-gray-300 leading-relaxed whitespace-pre-line"></div>
+                        <div class="mt-3 flex items-center gap-2">
+                            <button id="btn-edit-welcome" class="inline-flex items-center gap-1.5 text-xs font-medium text-slateBlue dark:text-sky-300 hover:underline cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+                                <span>Personalizza messaggio di benvenuto</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Row -->
+                    <div class="flex flex-wrap items-center gap-3 pt-4">
+                        <button id="btn-home-open-all" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-sage hover:bg-sage-dark text-white shadow-sm transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12"/></svg>
+                            <span>Apri Tutto il Programma</span>
+                        </button>
+                        <button id="btn-home-formulas" class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-borderSoft dark:border-darkBorder bg-cream dark:bg-darkBg text-slateText dark:text-gray-200 hover:bg-slateBlue-light dark:hover:bg-slate-700/50 transition cursor-pointer">
+                            <svg class="w-4 h-4 text-slateBlue dark:text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.745 3A23.933 23.933 0 003 12c0 3.183.62 6.22 1.745 9M19.5 3c.967 2.78 1.5 5.817 1.5 9s-.533 6.22-1.5 9"/></svg>
+                            <span>Lavagna Formule Rapide</span>
+                        </button>
+                        <button id="btn-home-lim" class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-xl border border-slateBlue/30 bg-slateBlue-light/70 dark:bg-slateBlue/20 text-slateBlue dark:text-sky-300 hover:bg-slateBlue hover:text-white transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+                            <span>Modalità Proiezione LIM</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Class Direct Access Cards -->
+            <section class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-slateText dark:text-white">Accesso rapido alle classi</h3>
+                    <span class="text-xs text-slateMuted dark:text-gray-400">Seleziona un anno per aprire il registro dedicato</span>
+                </div>
+                <div id="home-class-cards" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Populated dynamically via JS with live stats -->
+                </div>
+            </section>
+        </div>
+
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboard-view" class="hidden space-y-6">
+        <!-- Filters & Instant Search Bar -->
+        <section class="bg-white dark:bg-darkCard rounded-2xl border border-borderSoft dark:border-darkBorder p-4 sm:p-5 shadow-xs space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Class Selector -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slateMuted dark:text-gray-400 mr-1 shrink-0">Classe:</span>
+                    <button data-class="3" class="class-pill px-3.5 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer whitespace-nowrap">3ª Liceo</button>
+                    <button data-class="4" class="class-pill px-3.5 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer whitespace-nowrap">4ª Liceo</button>
+                    <button data-class="5" class="class-pill px-3.5 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer whitespace-nowrap">5ª Liceo</button>
+                    <button data-class="all" class="class-pill px-3.5 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer whitespace-nowrap">Tutte</button>
+                </div>
+
+                <!-- Subject Selector -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slateMuted dark:text-gray-400 mr-1 shrink-0">Materia:</span>
+                    <button data-subject="all" class="subject-pill px-3.5 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer whitespace-nowrap">Vista Combinata</button>
+                    <button data-subject="Matematica" class="subject-pill px-3.5 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer whitespace-nowrap">Matematica</button>
+                    <button data-subject="Fisica" class="subject-pill px-3.5 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer whitespace-nowrap">Fisica</button>
+                </div>
+            </div>
+
+            <!-- Search & Status Filter -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-borderSoft/70 dark:border-darkBorder">
+                <div class="relative flex-1">
+                    <svg class="w-4 h-4 text-slateMuted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                    </svg>
+                    <input id="search-input" type="text" placeholder="Cerca istantaneamente tra argomenti, formule, esempi o note..."
+                        class="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40 transition placeholder:text-slateMuted/70">
+                </div>
+                <select id="status-filter" class="px-3.5 py-2.5 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40 transition cursor-pointer">
+                    <option value="all">Stato: Tutti</option>
+                    <option value="Da fare">Da fare</option>
+                    <option value="In corso">In corso</option>
+                    <option value="Completato">Completato</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Dashboard Overview & Progress -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-darkCard rounded-2xl border border-borderSoft dark:border-darkBorder p-4 shadow-xs flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slateMuted dark:text-gray-400">Argomenti visualizzati</p>
+                    <p id="stat-total" class="text-2xl font-semibold text-slateText dark:text-white mt-0.5">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-sage-light dark:bg-sage/20 text-sage dark:text-emerald-300 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12"/></svg>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-darkCard rounded-2xl border border-borderSoft dark:border-darkBorder p-4 shadow-xs flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slateMuted dark:text-gray-400">Completati</p>
+                    <p id="stat-done" class="text-2xl font-semibold text-sage dark:text-emerald-400 mt-0.5">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-darkCard rounded-2xl border border-borderSoft dark:border-darkBorder p-4 shadow-xs flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slateMuted dark:text-gray-400">In corso</p>
+                    <p id="stat-progress" class="text-2xl font-semibold text-slateBlue dark:text-sky-300 mt-0.5">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-slateBlue-light dark:bg-slateBlue/20 text-slateBlue dark:text-sky-300 flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+            </div>
+            <div class="bg-white dark:bg-darkCard rounded-2xl border border-borderSoft dark:border-darkBorder p-4 shadow-xs flex flex-col justify-center">
+                <div class="flex items-center justify-between mb-1.5">
+                    <p class="text-xs font-medium text-slateMuted dark:text-gray-400">Avanzamento programma</p>
+                    <span id="stat-percent" class="text-xs font-semibold text-sage dark:text-emerald-400">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-cream dark:bg-darkBg rounded-full overflow-hidden border border-borderSoft/60 dark:border-darkBorder">
+                    <div id="stat-bar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topics Grid -->
+        <section>
+            <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                <!-- Cards rendered dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden bg-white dark:bg-darkCard rounded-2xl border border-dashed border-borderSoft dark:border-darkBorder p-12 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-cream dark:bg-darkBg mx-auto flex items-center justify-center text-slateMuted mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                </div>
+                <h3 class="text-base font-semibold text-slateText dark:text-white">Nessun argomento trovato</h3>
+                <p class="text-sm text-slateMuted dark:text-gray-400 mt-1">Prova a modificare i filtri di ricerca o aggiungi una nuova lezione con il pulsante "+ Nuovo Argomento".</p>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <!-- Modal: Personalize Welcome Message -->
+    <div id="modal-welcome" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-darkCard w-full max-w-lg rounded-2xl border border-borderSoft dark:border-darkBorder shadow-xl animate-fade-in overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-borderSoft dark:border-darkBorder bg-cream/60 dark:bg-darkBg/60">
+                <h2 class="text-base font-semibold text-slateText dark:text-white">Personalizza messaggio di benvenuto</h2>
+                <button data-close="modal-welcome" class="p-1.5 rounded-lg text-slateMuted hover:bg-white dark:hover:bg-darkCard transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="form-welcome" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slateMuted dark:text-gray-300 mb-1.5">Testo mostrato nella Home</label>
+                    <textarea id="input-welcome-text" rows="4" required class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" data-close="modal-welcome" class="px-4 py-2 text-sm font-medium rounded-xl border border-borderSoft dark:border-darkBorder hover:bg-cream dark:hover:bg-darkBg transition cursor-pointer">Annulla</button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold rounded-xl bg-sage hover:bg-sage-dark text-white shadow-sm transition cursor-pointer">Salva messaggio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-5 border-t border-borderSoft dark:border-darkBorder bg-white/60 dark:bg-darkCard/60 text-center text-xs text-slateMuted dark:text-gray-400">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>Tutti i dati sono salvati automaticamente in locale (<span class="font-mono">localStorage</span>). Usa "Esporta JSON" per creare backup periodici.</p>
+            <button id="btn-reset-demo" class="text-slateBlue dark:text-sky-300 hover:underline cursor-pointer">Ripristina contenuti di esempio</button>
+        </div>
+    </footer>
+
+    <!-- Modal: Create / Edit Topic -->
+    <div id="modal-editor" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-darkCard w-full max-w-2xl rounded-2xl border border-borderSoft dark:border-darkBorder shadow-xl animate-fade-in overflow-hidden my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-borderSoft dark:border-darkBorder bg-cream/60 dark:bg-darkBg/60">
+                <h2 id="modal-editor-title" class="text-lg font-semibold text-slateText dark:text-white">Nuovo Argomento / Lezione</h2>
+                <button data-close="modal-editor" class="p-1.5 rounded-lg text-slateMuted hover:bg-white dark:hover:bg-darkCard transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="form-topic" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <input type="hidden" id="edit-id">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slateMuted dark:text-gray-300 mb-1">Classe *</label>
+                        <select id="edit-class" required class="w-full px-3 py-2 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40">
+                            <option value="3">3ª Liceo</option>
+                            <option value="4">4ª Liceo</option>
+                            <option value="5">5ª Liceo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slateMuted dark:text-gray-300 mb-1">Materia *</label>
+                        <select id="edit-subject" required class="w-full px-3 py-2 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40">
+                            <option value="Matematica">Matematica</option>
+                            <option value="Fisica">Fisica</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slateMuted dark:text-gray-300 mb-1">Stato *</label>
+                        <select id="edit-status" required class="w-full px-3 py-2 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40">
+                            <option value="Da fare">Da fare</option>
+                            <option value="In corso">In corso</option>
+                            <option value="Completato">Completato</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slateMuted dark:text-gray-300 mb-1">Titolo dell'argomento *</label>
+                    <input id="edit-title" type="text" required placeholder="es. Teorema di Lagrange e applicazioni"
+                        class="w-full px-3.5 py-2 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slateMuted dark:text-gray-300 mb-1">Spiegazione dettagliata / intuitiva *</label>
+                    <textarea id="edit-explanation" rows="3" required placeholder="Concetto chiave, intuizione fisica o geometrica..."
+                        class="w-full px-3.5 py-2 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slateMuted dark:text-gray-300 mb-1">Formule chiave (una per riga)</label>
+                    <textarea id="edit-formulas" rows="3" placeholder="y = mx + q&#10;Δ = b² - 4ac"
+                        class="w-full px-3.5 py-2 text-sm font-serif rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slateMuted dark:text-gray-300 mb-1">Esempio guidato / Esercizio svolto</label>
+                    <textarea id="edit-example" rows="3" placeholder="Testo dell'esempio e passaggi risolutivi..."
+                        class="w-full px-3.5 py-2 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slateMuted dark:text-gray-300 mb-1">Note del docente / Suggerimenti verifica</label>
+                    <textarea id="edit-notes" rows="2" placeholder="Errori comuni degli studenti, collegamenti interdisciplinari..."
+                        class="w-full px-3.5 py-2 text-sm rounded-xl bg-cream dark:bg-darkBg border border-borderSoft dark:border-darkBorder focus:outline-none focus:ring-2 focus:ring-sage/40"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-borderSoft dark:border-darkBorder">
+                    <button type="button" data-close="modal-editor" class="px-4 py-2 text-sm font-medium rounded-xl border border-borderSoft dark:border-darkBorder hover:bg-cream dark:hover:bg-darkBg transition cursor-pointer">Annulla</button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold rounded-xl bg-sage hover:bg-sage-dark text-white shadow-sm transition cursor-pointer">Salva Argomento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Detail View / LIM Presentation Mode -->
+    <div id="modal-viewer" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+        <div id="viewer-container" class="bg-white dark:bg-darkCard w-full max-w-4xl rounded-2xl border border-borderSoft dark:border-darkBorder shadow-2xl animate-fade-in overflow-hidden my-auto transition-all duration-300">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-6 py-4 border-b border-borderSoft dark:border-darkBorder bg-cream/70 dark:bg-darkBg/70">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="viewer-badge-class" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-sage-light text-sage dark:bg-sage/30 dark:text-emerald-300"></span>
+                    <span id="viewer-badge-subject" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slateBlue-light text-slateBlue dark:bg-slateBlue/30 dark:text-sky-300"></span>
+                    <span id="viewer-badge-status" class="px-2.5 py-1 text-xs font-semibold rounded-lg border"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <!-- LIM Toggle Button -->
+                    <button id="btn-toggle-lim" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-slateBlue/30 bg-slateBlue-light/70 dark:bg-slateBlue/20 text-slateBlue dark:text-sky-300 hover:bg-slateBlue hover:text-white transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+                        <span>Modalità Proiezione LIM</span>
+                    </button>
+                    <button data-close="modal-viewer" class="p-1.5 rounded-lg text-slateMuted hover:bg-white dark:hover:bg-darkCard transition cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="viewer-body" class="p-6 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto">
+                <h2 id="viewer-title" class="text-2xl sm:text-3xl font-bold text-slateText dark:text-white tracking-tight"></h2>
+
+                <!-- Explanation -->
+                <div class="space-y-1.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-sage dark:text-emerald-400">Spiegazione intuitiva e concetti</h3>
+                    <p id="viewer-explanation" class="text-slateText/90 dark:text-gray-200 leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <!-- Key Formulas -->
+                <div id="viewer-formulas-wrap" class="bg-cream dark:bg-darkBg rounded-2xl border border-borderSoft dark:border-darkBorder p-5 space-y-2.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slateBlue dark:text-sky-300">Formule chiave</h3>
+                    <div id="viewer-formulas" class="space-y-2 math-formula text-lg text-slateText dark:text-white"></div>
+                </div>
+
+                <!-- Guided Example -->
+                <div id="viewer-example-wrap" class="bg-sage-light/50 dark:bg-sage/10 rounded-2xl border border-sage/20 p-5 space-y-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-sage dark:text-emerald-400">Esempio guidato / Esercizio svolto</h3>
+                    <p id="viewer-example" class="text-slateText/90 dark:text-gray-200 leading-relaxed whitespace-pre-line"></p>
+                </div>
+
+                <!-- Teacher Notes -->
+                <div id="viewer-notes-wrap" class="bg-amber-50/70 dark:bg-amber-900/10 rounded-2xl border border-amber-200/70 dark:border-amber-700/30 p-5 space-y-1.5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Note del docente &amp; Verifica</h3>
+                    <p id="viewer-notes" class="text-slateText/90 dark:text-gray-200 text-sm leading-relaxed whitespace-pre-line"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Quick Formula Board (Lavagna Formule Rapide) -->
+    <div id="modal-formulas" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-darkCard w-full max-w-4xl rounded-2xl border border-borderSoft dark:border-darkBorder shadow-xl animate-fade-in overflow-hidden my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-borderSoft dark:border-darkBorder bg-cream/70 dark:bg-darkBg/70">
+                <div>
+                    <h2 class="text-lg font-semibold text-slateText dark:text-white">Lavagna Formule Rapide</h2>
+                    <p class="text-xs text-slateMuted dark:text-gray-400">Sintesi dinamica di tutte le formule presenti nei moduli caricati</p>
+                </div>
+                <button data-close="modal-formulas" class="p-1.5 rounded-lg text-slateMuted hover:bg-white dark:hover:bg-darkCard transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="formula-board-content" class="p-6 max-h-[75vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Dynamically filled -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Preloaded realistic dataset for Italian Liceo (3°, 4°, 5° — Matematica & Fisica)
+         */
+        const DEFAULT_TOPICS = [
+            // --- 3ª LICEO ---
+            {
+                id: 't3-mat-1',
+                classYear: '3',
+                subject: 'Matematica',
+                status: 'Completato',
+                title: 'Geometria Analitica: Retta, Parabola e Circonferenza',
+                explanation: 'Studio delle curve algebriche fondamentali nel piano cartesiano. Collegamento tra rappresentazione grafica e risoluzione algebrica di sistemi di primo e secondo grado.',
+                formulas: 'y = mx + q   (Retta in forma esplicita)\ny = ax² + bx + c   (Parabola con asse verticale)\nV(-b / 2a ; -Δ / 4a)   (Vertice della parabola)\nx² + y² + ax + by + c = 0   (Circonferenza)',
+                example: 'Trovare il vertice di y = x² - 4x + 3:\nxV = 4 / 2 = 2, yV = 4 - 8 + 3 = -1 → V(2, -1).\nIntersezione con asse x: x² - 4x + 3 = 0 → x₁=1, x₂=3.',
+                notes: 'Insistere sul significato geometrico del coefficiente angolare m e del discriminante Δ rispetto alla posizione reciproca retta-parabola.'
+            },
+            {
+                id: 't3-fis-1',
+                classYear: '3',
+                subject: 'Fisica',
+                status: 'In corso',
+                title: 'Vettori e Cinematica del punto materiale',
+                explanation: 'Grandezze scalari e vettoriali, scomposizione cartesiana. Descrizione del moto rettilineo uniforme (MRU), uniformemente accelerato (MRUA) e caduta libera.',
+                formulas: 'v = Δs / Δt   (Velocità media)\ns(t) = s₀ + v₀t + ½ a t²   (Legge oraria MRUA)\nv(t) = v₀ + a t   (Legge della velocità)\nv² = v₀² + 2 a Δs   (Formula indipendente dal tempo)',
+                example: 'Un auto frena da 20 m/s con a = -4 m/s². Spazio di arresto:\n0 = 20² + 2(-4)Δs → 8Δs = 400 → Δs = 50 m.',
+                notes: 'Attenzione alle conversioni km/h ↔ m/s (dividere o moltiplicare per 3,6). Ottimo per una prima verifica grafica con diagrammi s-t e v-t.'
+            },
+            {
+                id: 't3-fis-2',
+                classYear: '3',
+                subject: 'Fisica',
+                status: 'Da fare',
+                title: 'I tre Principi della Dinamica',
+                explanation: 'Legame tra forze e variazione dello stato di moto: principio di inerzia, legge fondamentale della dinamica e principio di azione e reazione.',
+                formulas: 'F_ris = 0  ⇔  v = costante   (1° Principio)\nF_ris = m · a   (2° Principio)\nF_A→B = - F_B→A   (3° Principio)\nP = m · g   (Forza peso, g ≈ 9,81 m/s²)',
+                example: 'Un corpo di 5 kg su un piano orizzontale senza attrito è spinto da F = 15 N:\na = F / m = 15 / 5 = 3 m/s².',
+                notes: 'Ridisegnare sempre il diagramma di corpo libero prima di proiettare le forze lungo gli assi.'
+            },
+            // --- 4ª LICEO ---
+            {
+                id: 't4-mat-1',
+                classYear: '4',
+                subject: 'Matematica',
+                status: 'Completato',
+                title: 'Goniometria e Trigonometria',
+                explanation: 'Definizione di seno, coseno e tangente sulla circonferenza goniometrica. Risoluzione dei triangoli rettangoli e di qualsiasi triangolo tramite teoremi fondamentali.',
+                formulas: 'sin²α + cos²α = 1   (Prima relazione fondamentale)\ntan α = sin α / cos α   (Seconda relazione)\na / sin α = b / sin β = c / sin γ   (Teorema dei seni)\na² = b² + c² - 2bc cos α   (Teorema di Carnot)',
+                example: 'In un triangolo con b = 5, c = 8 e angolo compreso α = 60°:\na² = 25 + 64 - 2(5)(8)(0.5) = 89 - 40 = 49 → a = 7.',
+                notes: 'Richiamare il legame diretto con la scomposizione dei vettori in Fisica (forze sul piano inclinato e moto parabolico).'
+            },
+            {
+                id: 't4-mat-2',
+                classYear: '4',
+                subject: 'Matematica',
+                status: 'In corso',
+                title: 'Funzioni Esponenziali e Logaritmiche',
+                explanation: 'Modelli di crescita e decadimento (batteri, radioattività, interesse composto). Il logaritmo come funzione inversa dell’esponenziale e sue proprietà algebriche.',
+                formulas: 'y = aˣ   (a > 0, a ≠ 1)\ny = log_a(x)  ⇔  aʸ = x   (x > 0)\nlog_a(b · c) = log_a(b) + log_a(c)\nlog_a(bⁿ) = n · log_a(b)',
+                example: 'Risolvere 2^(x+1) = 32:\n2^(x+1) = 2⁵ → x + 1 = 5 → x = 4.',
+                notes: 'Sottolineare sempre le condizioni di esistenza (CE: argomento > 0) prima di applicare qualsiasi proprietà.'
+            },
+            {
+                id: 't4-fis-1',
+                classYear: '4',
+                subject: 'Fisica',
+                status: 'In corso',
+                title: 'Termodinamica: Gas perfetti e Primo Principio',
+                explanation: 'Studio delle trasformazioni isoterme, isobare, isocore e adiabatiche. Conservazione dell’energia nei sistemi termodinamici.',
+                formulas: 'p · V = n · R · T   (Equazione di stato dei gas perfetti)\nΔU = Q - L   (Primo principio della termodinamica)\nL = p · ΔV   (Lavoro in trasformazione isobara)\nU = (3/2) n R T   (Energia interna gas monoatomico)',
+                example: 'Un gas si espande a pressione costante p = 2·10⁵ Pa da V₁ = 1 L a V₂ = 4 L:\nΔV = 3·10⁻³ m³ → L = 2·10⁵ · 3·10⁻³ = 600 J.',
+                notes: 'Convenzione dei segni: Q > 0 assorbito dal sistema, L > 0 compiuto dal sistema verso l’esterno.'
+            },
+            {
+                id: 't4-fis-2',
+                classYear: '4',
+                subject: 'Fisica',
+                status: 'Da fare',
+                title: 'Onde Meccaniche e Ottica Geometrica',
+                explanation: 'Propagazione di onde trasversali e longitudinali. Fenomeni di riflessione, rifrazione (legge di Snell), interferenza e diffrazione.',
+                formulas: 'v = λ · f   (Relazione fondamentale delle onde)\nn₁ · sin θ₁ = n₂ · sin θ₂   (Legge di Snell)\nf = 1 / T   (Frequenza e periodo)',
+                example: 'Un onda ha frequenza 500 Hz e lunghezza d’onda 0,68 m:\nv = 0,68 · 500 = 340 m/s (velocità del suono in aria).',
+                notes: 'Eseguire un breve esperimento visivo in aula con puntatore laser e vaschetta d’acqua o prisma.'
+            },
+            // --- 5ª LICEO ---
+            {
+                id: 't5-mat-1',
+                classYear: '5',
+                subject: 'Matematica',
+                status: 'Completato',
+                title: 'Limiti, Continuità e Derivate',
+                explanation: 'Studio locale di una funzione: asintoti, forme indeterminate, derivata come coefficiente angolare della retta tangente e calcolo di massimi e minimi.',
+                formulas: 'f\'(x₀) = lim(h→0) [f(x₀+h) - f(x₀)] / h\nD[xⁿ] = n · xⁿ⁻¹\nD[f(g(x))] = f\'(g(x)) · g\'(x)   (Derivata composta)\nlim(x→0) sin(x) / x = 1   (Limite notevole)',
+                example: 'Trovare il massimo/minimo di f(x) = x³ - 3x:\nf\'(x) = 3x² - 3 = 0 → x = ±1.\nIn x = -1 massimo locale, in x = 1 minimo locale.',
+                notes: 'Fondamentale per la prova scritta di Maturità: allenare gli studenti a collegare il segno di f\'(x) alla monotonia di f(x).'
+            },
+            {
+                id: 't5-mat-2',
+                classYear: '5',
+                subject: 'Matematica',
+                status: 'In corso',
+                title: 'Integrali Definiti e Indefiniti',
+                explanation: 'Calcolo delle primitive e applicazione dell’integrale definito per il calcolo di aree sottese da curve e volumi di solidi di rotazione.',
+                formulas: '∫ₐᵇ f(x) dx = F(b) - F(a)   (Teorema di Torricelli-Barrow)\n∫ xⁿ dx = xⁿ⁺¹ / (n+1) + c   (n ≠ -1)\n∫ f(x) g\'(x) dx = f(x)g(x) - ∫ f\'(x)g(x) dx   (Per parti)',
+                example: 'Area tra y = x² e l’asse x su [0, 2]:\n∫₀² x² dx = [x³/3]₀² = 8/3.',
+                notes: 'Chiarire bene la differenza tra integrale definito (numero con segno) e area geometrica.'
+            },
+            {
+                id: 't5-fis-1',
+                classYear: '5',
+                subject: 'Fisica',
+                status: 'In corso',
+                title: 'Campo Elettrico e Magnetico (Gauss & Faraday-Neumann)',
+                explanation: 'Flusso del campo elettrico e teorema di Gauss. Induzione elettromagnetica: come un campo magnetico variabile genera una corrente indotta.',
+                formulas: 'Φ_E = Q_int / ε₀   (Teorema di Gauss)\nF = q · (E + v × B)   (Forza di Lorentz)\nf_em = - dΦ_B / dt   (Legge di Faraday-Neumann-Lenz)',
+                example: 'Se il flusso magnetico attraverso una spira passa da 0,5 Wb a 0,1 Wb in 0,2 s:\n|f_em| = |0,1 - 0,5| / 0,2 = 2 V.',
+                notes: 'Ricordare sempre il segno meno di Lenz: il verso della corrente indotta si oppone alla variazione di flusso che l’ha generata.'
+            },
+            {
+                id: 't5-fis-2',
+                classYear: '5',
+                subject: 'Fisica',
+                status: 'Da fare',
+                title: 'Cenni di Relatività Ristretta',
+                explanation: 'I due postulati di Einstein: invarianza delle leggi fisiche nei sistemi inerziali e costanza della velocità della luce c nel vuoto. Dilatazione dei tempi e contrazione delle lunghezze.',
+                formulas: 'γ = 1 / √(1 - v²/c²)   (Fattore di Lorentz)\nΔt = γ · Δt₀   (Dilatazione dei tempi)\nL = L₀ / γ   (Contrazione delle lunghezze)\nE = m · c²   (Equivalenza massa-energia)',
+                example: 'A v = 0,8 c, si ha γ = 1 / √(1 - 0,64) = 1 / 0,6 ≈ 1,67.\nUn intervallo proprio Δt₀ = 1 s viene misurato come Δt ≈ 1,67 s.',
+                notes: 'Ottimo argomento per collegamenti multidisciplinari al colloquio d’Esame di Stato.'
+            }
+        ];
+
+        const STORAGE_KEY = 'cattedra_liceo_topics_v1';
+        const THEME_KEY = 'cattedra_liceo_theme';
+        const WELCOME_KEY = 'cattedra_liceo_welcome_msg';
+        const DEFAULT_WELCOME_MSG = 'Uno spazio ordinato, sereno e sempre aggiornabile dedicato alle lezioni, alle formule e alle esercitazioni delle classi 3ª, 4ª e 5ª Liceo.';
+
+        // App State
+        let topics = [];
+        let currentView = 'home'; // 'home' | 'dashboard'
+        let selectedClass = 'all';
+        let selectedSubject = 'all';
+        let selectedStatus = 'all';
+        let searchQuery = '';
+        let isLimMode = false;
+
+        // DOM Elements
+        const homeView = document.getElementById('home-view');
+        const dashboardView = document.getElementById('dashboard-view');
+        const welcomeDisplay = document.getElementById('welcome-message-display');
+        const modalWelcome = document.getElementById('modal-welcome');
+        const topicsGrid = document.getElementById('topics-grid');
+        const emptyState = document.getElementById('empty-state');
+        const searchInput = document.getElementById('search-input');
+        const statusFilter = document.getElementById('status-filter');
+        const modalEditor = document.getElementById('modal-editor');
+        const modalViewer = document.getElementById('modal-viewer');
+        const modalFormulas = document.getElementById('modal-formulas');
+        const formTopic = document.getElementById('form-topic');
+
+        // Toast Helper (No alert())
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-red-600 text-white'
+                : 'bg-sage text-white';
+            toast.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium pointer-events-auto animate-fade-in flex items-center gap-2`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // Load / Save localStorage
+        function loadTopics() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    topics = JSON.parse(raw);
+                } else {
+                    topics = [...DEFAULT_TOPICS];
+                    saveTopics();
+                }
+            } catch (e) {
+                topics = [...DEFAULT_TOPICS];
+            }
+        }
+
+        function saveTopics() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(topics));
+            } catch (e) {
+                showToast('Impossibile salvare nello storage locale.', 'error');
+            }
+        }
+
+        // Welcome Message Load / Save
+        function loadWelcomeMessage() {
+            const msg = localStorage.getItem(WELCOME_KEY) || DEFAULT_WELCOME_MSG;
+            welcomeDisplay.textContent = msg;
+        }
+
+        // Switch between Home & Dashboard views
+        function switchView(view) {
+            currentView = view;
+            if (view === 'home') {
+                homeView.classList.remove('hidden');
+                dashboardView.classList.add('hidden');
+                renderHomeCards();
+            } else {
+                homeView.classList.add('hidden');
+                dashboardView.classList.remove('hidden');
+                render();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Home Class Cards with live counts
+        function renderHomeCards() {
+            const container = document.getElementById('home-class-cards');
+            const meta = [
+                { year: '3', title: 'Classe 3ª Liceo', desc: 'Geometria analitica, cinematica, vettori e principi della dinamica.', accent: 'sage' },
+                { year: '4', title: 'Classe 4ª Liceo', desc: 'Goniometria, esponenziali, logaritmi, termodinamica e onde.', accent: 'slateBlue' },
+                { year: '5', title: 'Classe 5ª Liceo', desc: 'Limiti, derivate, integrali, elettromagnetismo e relatività.', accent: 'sage' }
+            ];
+            container.innerHTML = '';
+            meta.forEach(c => {
+                const list = topics.filter(t => t.classYear === c.year);
+                const done = list.filter(t => t.status === 'Completato').length;
+                const prog = list.filter(t => t.status === 'In corso').length;
+                const todo = list.filter(t => t.status === 'Da fare').length;
+                const pct = list.length > 0 ? Math.round((done / list.length) * 100) : 0;
+                const badgeBg = c.accent === 'sage'
+                    ? 'bg-sage-light text-sage dark:bg-sage/25 dark:text-emerald-300'
+                    : 'bg-slateBlue-light text-slateBlue dark:bg-slateBlue/25 dark:text-sky-300';
+                const barBg = c.accent === 'sage' ? 'bg-sage' : 'bg-slateBlue';
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.dataset.openClass = c.year;
+                card.className = 'text-left bg-white dark:bg-darkCard rounded-2xl border border-borderSoft dark:border-darkBorder p-6 shadow-xs hover:shadow-md hover:border-sage/40 transition-all cursor-pointer flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 text-xs font-semibold rounded-full ${badgeBg}">${c.year}ª Anno</span>
+                            <span class="text-xs font-semibold text-slateMuted dark:text-gray-400">${list.length} lezioni</span>
+                        </div>
+                        <h4 class="text-xl font-semibold text-slateText dark:text-white group-hover:text-sage dark:group-hover:text-emerald-400 transition">${c.title}</h4>
+                        <p class="text-sm text-slateMuted dark:text-gray-300 mt-1.5 leading-relaxed">${c.desc}</p>
+                    </div>
+                    <div class="mt-5 space-y-2.5 pt-4 border-t border-borderSoft/70 dark:border-darkBorder">
+                        <div class="flex items-center justify-between text-xs font-medium">
+                            <span class="text-emerald-700 dark:text-emerald-300">${done} completate</span>
+                            <span class="text-slateBlue dark:text-sky-300">${prog} in corso</span>
+                            <span class="text-amber-700 dark:text-amber-300">${todo} da fare</span>
+                        </div>
+                        <div class="w-full h-2 bg-cream dark:bg-darkBg rounded-full overflow-hidden">
+                            <div class="h-full ${barBg} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Status Badge Styling Helper
+        function getStatusStyle(status) {
+            switch (status) {
+                case 'Completato':
+                    return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800';
+                case 'In corso':
+                    return 'bg-slateBlue-light text-slateBlue border-slateBlue/20 dark:bg-slateBlue/20 dark:text-sky-300 dark:border-slateBlue/40';
+                default:
+                    return 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-900/20 dark:text-amber-300 dark:border-amber-800';
+            }
+        }
+
+        // Update Active Filter Pills UI
+        function updateFilterPills() {
+            document.querySelectorAll('.class-pill').forEach(btn => {
+                const active = btn.dataset.class === selectedClass;
+                btn.className = active
+                    ? 'class-pill px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-sage text-white shadow-xs transition cursor-pointer whitespace-nowrap'
+                    : 'class-pill px-3.5 py-1.5 rounded-xl text-sm font-medium bg-cream dark:bg-darkBg text-slateMuted dark:text-gray-300 hover:bg-sage-light dark:hover:bg-slate-700/50 transition cursor-pointer whitespace-nowrap';
+            });
+            document.querySelectorAll('.subject-pill').forEach(btn => {
+                const active = btn.dataset.subject === selectedSubject;
+                btn.className = active
+                    ? 'subject-pill px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-slateBlue text-white shadow-xs transition cursor-pointer whitespace-nowrap'
+                    : 'subject-pill px-3.5 py-1.5 rounded-xl text-sm font-medium bg-cream dark:bg-darkBg text-slateMuted dark:text-gray-300 hover:bg-slateBlue-light dark:hover:bg-slate-700/50 transition cursor-pointer whitespace-nowrap';
+            });
+        }
+
+        // Render Cards & Stats
+        function render() {
+            updateFilterPills();
+            const q = searchQuery.trim().toLowerCase();
+
+            const filtered = topics.filter(t => {
+                const matchClass = selectedClass === 'all' || t.classYear === selectedClass;
+                const matchSubject = selectedSubject === 'all' || t.subject === selectedSubject;
+                const matchStatus = selectedStatus === 'all' || t.status === selectedStatus;
+                const matchQuery = !q || [t.title, t.explanation, t.formulas, t.example, t.notes].some(field => (field || '').toLowerCase().includes(q));
+                return matchClass && matchSubject && matchStatus && matchQuery;
+            });
+
+            // Update Stats
+            const total = filtered.length;
+            const done = filtered.filter(t => t.status === 'Completato').length;
+            const inProg = filtered.filter(t => t.status === 'In corso').length;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-done').textContent = done;
+            document.getElementById('stat-progress').textContent = inProg;
+            document.getElementById('stat-percent').textContent = `${pct}%`;
+            document.getElementById('stat-bar').style.width = `${pct}%`;
+
+            // Render Grid
+            topicsGrid.innerHTML = '';
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(topic => {
+                const firstFormula = (topic.formulas || '').split('\n').filter(Boolean)[0] || '';
+                const card = document.createElement('article');
+                card.className = 'bg-white dark:bg-darkCard rounded-2xl border border-borderSoft dark:border-darkBorder p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between animate-fade-in group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 text-xs font-semibold rounded-lg bg-sage-light text-sage dark:bg-sage/25 dark:text-emerald-300">${topic.classYear}ª Liceo</span>
+                                <span class="px-2 py-0.5 text-xs font-semibold rounded-lg bg-slateBlue-light text-slateBlue dark:bg-slateBlue/25 dark:text-sky-300">${topic.subject}</span>
+                            </div>
+                            <button data-action="cycle-status" data-id="${topic.id}" title="Clicca per cambiare stato"
+                                class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full border cursor-pointer transition hover:opacity-80 ${getStatusStyle(topic.status)}">
+                                ${topic.status}
+                            </button>
+                        </div>
+
+                        <h3 data-action="view" data-id="${topic.id}" class="text-base font-semibold text-slateText dark:text-white group-hover:text-sage dark:group-hover:text-emerald-400 transition cursor-pointer leading-snug mb-2">
+                            ${escapeHtml(topic.title)}
+                        </h3>
+
+                        <p class="text-sm text-slateMuted dark:text-gray-300 line-clamp-3 leading-relaxed mb-3">
+                            ${escapeHtml(topic.explanation)}
+                        </p>
+
+                        ${firstFormula ? `
+                        <div class="bg-cream dark:bg-darkBg border border-borderSoft/80 dark:border-darkBorder rounded-xl px-3 py-2 mb-4 overflow-hidden">
+                            <p class="math-formula text-sm text-slateText dark:text-gray-100 truncate">${escapeHtml(firstFormula)}</p>
+                        </div>` : ''}
+                    </div>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-borderSoft/70 dark:border-darkBorder mt-auto">
+                        <button data-action="view" data-id="${topic.id}" class="text-xs font-semibold text-sage dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer">
+                            <span>Apri / LIM</span>
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                        </button>
+                        <div class="flex items-center gap-1">
+                            <button data-action="edit" data-id="${topic.id}" title="Modifica" class="p-1.5 rounded-lg text-slateMuted hover:text-sage hover:bg-cream dark:hover:bg-darkBg transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125"/></svg>
+                            </button>
+                            <button data-action="duplicate" data-id="${topic.id}" title="Duplica" class="p-1.5 rounded-lg text-slateMuted hover:text-slateBlue hover:bg-cream dark:hover:bg-darkBg transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg>
+                            </button>
+                            <button data-action="delete" data-id="${topic.id}" title="Elimina" class="p-1.5 rounded-lg text-slateMuted hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                topicsGrid.appendChild(card);
+            });
+        }
+
+        // Escape HTML helper
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]);
+        }
+
+        // Open Editor Modal
+        function openEditor(topic = null) {
+            document.getElementById('modal-editor-title').textContent = topic ? 'Modifica Argomento' : 'Nuovo Argomento / Lezione';
+            document.getElementById('edit-id').value = topic ? topic.id : '';
+            document.getElementById('edit-class').value = topic ? topic.classYear : (selectedClass === 'all' ? '3' : selectedClass);
+            document.getElementById('edit-subject').value = topic ? topic.subject : (selectedSubject === 'all' ? 'Matematica' : selectedSubject);
+            document.getElementById('edit-status').value = topic ? topic.status : 'Da fare';
+            document.getElementById('edit-title').value = topic ? topic.title : '';
+            document.getElementById('edit-explanation').value = topic ? topic.explanation : '';
+            document.getElementById('edit-formulas').value = topic ? (topic.formulas || '') : '';
+            document.getElementById('edit-example').value = topic ? (topic.example || '') : '';
+            document.getElementById('edit-notes').value = topic ? (topic.notes || '') : '';
+
+            modalEditor.classList.remove('hidden');
+            modalEditor.classList.add('flex');
+        }
+
+        // Open Viewer / LIM Modal
+        function openViewer(topic) {
+            isLimMode = false;
+            applyLimMode();
+
+            document.getElementById('viewer-badge-class').textContent = `${topic.classYear}ª Liceo`;
+            document.getElementById('viewer-badge-subject').textContent = topic.subject;
+            const statusBadge = document.getElementById('viewer-badge-status');
+            statusBadge.textContent = topic.status;
+            statusBadge.className = `px-2.5 py-1 text-xs font-semibold rounded-lg border ${getStatusStyle(topic.status)}`;
+
+            document.getElementById('viewer-title').textContent = topic.title;
+            document.getElementById('viewer-explanation').textContent = topic.explanation;
+
+            const formulasWrap = document.getElementById('viewer-formulas-wrap');
+            const formulasDiv = document.getElementById('viewer-formulas');
+            formulasDiv.innerHTML = '';
+            const formulaLines = (topic.formulas || '').split('\n').filter(l => l.trim());
+            if (formulaLines.length > 0) {
+                formulasWrap.classList.remove('hidden');
+                formulaLines.forEach(line => {
+                    const p = document.createElement('p');
+                    p.className = 'bg-white dark:bg-darkCard px-3.5 py-2 rounded-xl border border-borderSoft/80 dark:border-darkBorder shadow-2xs';
+                    p.textContent = line;
+                    formulasDiv.appendChild(p);
+                });
+            } else {
+                formulasWrap.classList.add('hidden');
+            }
+
+            const exWrap = document.getElementById('viewer-example-wrap');
+            if (topic.example && topic.example.trim()) {
+                exWrap.classList.remove('hidden');
+                document.getElementById('viewer-example').textContent = topic.example;
+            } else {
+                exWrap.classList.add('hidden');
+            }
+
+            const notesWrap = document.getElementById('viewer-notes-wrap');
+            if (topic.notes && topic.notes.trim()) {
+                notesWrap.classList.remove('hidden');
+                document.getElementById('viewer-notes').textContent = topic.notes;
+            } else {
+                notesWrap.classList.add('hidden');
+            }
+
+            modalViewer.classList.remove('hidden');
+            modalViewer.classList.add('flex');
+        }
+
+        function applyLimMode() {
+            const container = document.getElementById('viewer-container');
+            const body = document.getElementById('viewer-body');
+            const btn = document.getElementById('btn-toggle-lim');
+            if (isLimMode) {
+                container.classList.remove('max-w-4xl');
+                container.classList.add('max-w-7xl');
+                body.classList.add('lim-content');
+                btn.classList.add('bg-slateBlue', 'text-white');
+                btn.querySelector('span').textContent = 'Esci da LIM';
+            } else {
+                container.classList.add('max-w-4xl');
+                container.classList.remove('max-w-7xl');
+                body.classList.remove('lim-content');
+                btn.classList.remove('bg-slateBlue', 'text-white');
+                btn.querySelector('span').textContent = 'Modalità Proiezione LIM';
+            }
+        }
+
+        // Open Formula Board
+        function openFormulaBoard() {
+            const container = document.getElementById('formula-board-content');
+            container.innerHTML = '';
+            const withFormulas = topics.filter(t => (t.formulas || '').trim().length > 0);
+            if (withFormulas.length === 0) {
+                container.innerHTML = `<p class="col-span-2 text-center text-sm text-slateMuted py-8">Nessuna formula inserita nei moduli.</p>`;
+            } else {
+                withFormulas.forEach(t => {
+                    const box = document.createElement('div');
+                    box.className = 'bg-cream dark:bg-darkBg rounded-2xl border border-borderSoft dark:border-darkBorder p-4 space-y-2';
+                    const lines = t.formulas.split('\n').filter(Boolean).map(l => `<p class="math-formula text-sm text-slateText dark:text-white bg-white dark:bg-darkCard px-3 py-1.5 rounded-lg border border-borderSoft/70 dark:border-darkBorder">${escapeHtml(l)}</p>`).join('');
+                    box.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-sm font-semibold text-slateText dark:text-white truncate">${escapeHtml(t.title)}</h4>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-sage-light text-sage shrink-0">${t.classYear}ª · ${t.subject.slice(0,3)}</span>
+                        </div>
+                        <div class="space-y-1.5">${lines}</div>
+                    `;
+                    container.appendChild(box);
+                });
+            }
+            modalFormulas.classList.remove('hidden');
+            modalFormulas.classList.add('flex');
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.class-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedClass = btn.dataset.class;
+                render();
+            });
+        });
+
+        document.querySelectorAll('.subject-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedSubject = btn.dataset.subject;
+                render();
+            });
+        });
+
+        searchInput.addEventListener('input', e => {
+            searchQuery = e.target.value;
+            render();
+        });
+
+        statusFilter.addEventListener('change', e => {
+            selectedStatus = e.target.value;
+            render();
+        });
+
+        document.getElementById('btn-new-topic').addEventListener('click', () => openEditor());
+        document.getElementById('btn-formula-board').addEventListener('click', openFormulaBoard);
+        document.getElementById('btn-home').addEventListener('click', () => switchView('home'));
+        document.getElementById('btn-home-logo').addEventListener('click', () => switchView('home'));
+        document.getElementById('btn-home-open-all').addEventListener('click', () => {
+            selectedClass = 'all';
+            selectedSubject = 'all';
+            switchView('dashboard');
+        });
+        document.getElementById('btn-home-formulas').addEventListener('click', openFormulaBoard);
+        document.getElementById('btn-home-lim').addEventListener('click', () => {
+            if (topics.length > 0) {
+                openViewer(topics[0]);
+                isLimMode = true;
+                applyLimMode();
+            }
+        });
+        document.getElementById('home-class-cards').addEventListener('click', e => {
+            const btn = e.target.closest('[data-open-class]');
+            if (!btn) return;
+            selectedClass = btn.dataset.openClass;
+            selectedSubject = 'all';
+            switchView('dashboard');
+        });
+        document.getElementById('btn-edit-welcome').addEventListener('click', () => {
+            document.getElementById('input-welcome-text').value = localStorage.getItem(WELCOME_KEY) || DEFAULT_WELCOME_MSG;
+            modalWelcome.classList.remove('hidden');
+            modalWelcome.classList.add('flex');
+        });
+        document.getElementById('form-welcome').addEventListener('submit', e => {
+            e.preventDefault();
+            const val = document.getElementById('input-welcome-text').value.trim();
+            if (val) {
+                localStorage.setItem(WELCOME_KEY, val);
+                welcomeDisplay.textContent = val;
+                showToast('Messaggio di benvenuto aggiornato');
+            }
+            modalWelcome.classList.add('hidden');
+            modalWelcome.classList.remove('flex');
+        });
+        document.getElementById('btn-toggle-lim').addEventListener('click', () => {
+            isLimMode = !isLimMode;
+            applyLimMode();
+        });
+
+        // Close Modal Buttons
+        document.querySelectorAll('[data-close]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modal = document.getElementById(btn.dataset.close);
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+        });
+
+        // Delegated Card Actions
+        topicsGrid.addEventListener('click', e => {
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            const action = btn.dataset.action;
+            const id = btn.dataset.id;
+            const topic = topics.find(t => t.id === id);
+            if (!topic) return;
+
+            if (action === 'view') {
+                openViewer(topic);
+            } else if (action === 'edit') {
+                openEditor(topic);
+            } else if (action === 'duplicate') {
+                const copy = { ...topic, id: 't-' + Date.now(), title: topic.title + ' (copia)' };
+                topics.unshift(copy);
+                saveTopics();
+                render();
+                showToast('Argomento duplicato con successo');
+            } else if (action === 'delete') {
+                topics = topics.filter(t => t.id !== id);
+                saveTopics();
+                render();
+                showToast('Argomento eliminato');
+            } else if (action === 'cycle-status') {
+                const order = ['Da fare', 'In corso', 'Completato'];
+                const next = order[(order.indexOf(topic.status) + 1) % order.length];
+                topic.status = next;
+                saveTopics();
+                render();
+                showToast(`Stato aggiornato: ${next}`);
+            }
+        });
+
+        // Form Submit (Create / Update)
+        formTopic.addEventListener('submit', e => {
+            e.preventDefault();
+            const id = document.getElementById('edit-id').value;
+            const data = {
+                id: id || 't-' + Date.now(),
+                classYear: document.getElementById('edit-class').value,
+                subject: document.getElementById('edit-subject').value,
+                status: document.getElementById('edit-status').value,
+                title: document.getElementById('edit-title').value.trim(),
+                explanation: document.getElementById('edit-explanation').value.trim(),
+                formulas: document.getElementById('edit-formulas').value.trim(),
+                example: document.getElementById('edit-example').value.trim(),
+                notes: document.getElementById('edit-notes').value.trim(),
+            };
+
+            if (id) {
+                const idx = topics.findIndex(t => t.id === id);
+                if (idx !== -1) topics[idx] = data;
+                showToast('Modifiche salvate!');
+            } else {
+                topics.unshift(data);
+                showToast('Nuovo argomento aggiunto!');
+            }
+
+            saveTopics();
+            render();
+            modalEditor.classList.add('hidden');
+            modalEditor.classList.remove('flex');
+        });
+
+        // Export JSON
+        document.getElementById('btn-export').addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(topics, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `cattedra_liceo_backup_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON esportato');
+        });
+
+        // Import JSON
+        document.getElementById('input-import').addEventListener('change', e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const imported = JSON.parse(ev.target.result);
+                    if (Array.isArray(imported)) {
+                        topics = imported;
+                        saveTopics();
+                        render();
+                        showToast(`Importati ${imported.length} argomenti!`);
+                    } else {
+                        showToast('Formato JSON non valido.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Errore nella lettura del file JSON.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        // Reset Demo Content
+        document.getElementById('btn-reset-demo').addEventListener('click', () => {
+            topics = [...DEFAULT_TOPICS];
+            saveTopics();
+            render();
+            showToast('Contenuti di esempio ripristinati');
+        });
+
+        // Theme Toggle
+        function initTheme() {
+            const saved = localStorage.getItem(THEME_KEY);
+            if (saved === 'dark') document.documentElement.classList.add('dark');
+        }
+        document.getElementById('btn-theme').addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        });
+
+        // Initialize App
+        initTheme();
+        loadTopics();
+        loadWelcomeMessage();
+        renderHomeCards();
+        render();
+    </script>
+</body>
+</html>
